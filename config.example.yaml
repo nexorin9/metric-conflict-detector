@@ -1,0 +1,56 @@
+# 医院指标口径冲突检测系统 - 批量数据导入配置文件
+# 使用方式: metric-conflict-detector --config config.example.yaml
+
+# 全局配置（可选）
+threshold: 0.05              # 数值差异容忍阈值（默认: 0.05）
+match_threshold: 0.8        # 指标名模糊匹配阈值（默认: 0.8）
+output_format: all          # 输出格式: json/html/all（默认: all）
+output_dir: output           # 输出目录（默认: output）
+
+# 数据源定义
+sources:
+  # HIS系统指标
+  - name: his_indicators
+    path: data/his_indicators.csv
+    type: csv
+    description: 医院信息系统（HIS）指标
+    definition: HIS系统统计口径，基于计费系统数据
+    formula: 直接从业务系统提取
+    refresh_frequency: daily
+    unit: ""
+
+  # 质控系统指标
+  - name: qc_indicators
+    path: data/qc_indicators.csv
+    type: csv
+    description: 医疗质量控制系统指标
+    definition: 质控系统统计口径，基于病案首页数据
+    formula: 经过质控规则校验的数据
+    refresh_frequency: weekly
+    unit: ""
+
+  # 绩效系统指标
+  - name: perf_indicators
+    path: data/perf_indicators.csv
+    type: csv
+    description: 绩效管理系统指标
+    definition: 绩效系统统计口径，基于人事和财务数据
+    formula: 经过绩效计算规则处理
+    refresh_frequency: monthly
+    unit: ""
+
+# YAML格式说明:
+# - name: 数据源名称（必填，唯一标识）
+# - path: 数据文件路径（必填，支持相对路径和绝对路径）
+# - type: 数据类型（必填，支持: csv, excel, json）
+# - description: 数据源描述（可选）
+# - definition: 口径说明（可选，将作为Indicator.definition）
+# - formula: 计算公式（可选，将作为Indicator.formula）
+# - refresh_frequency: 刷新频率（可选: real_time/hourly/daily/weekly/monthly/quarterly/yearly）
+# - unit: 单位（可选）
+# - metadata: 其他元数据（可选）
+
+# 相对路径说明:
+# 相对路径基于当前配置文件所在目录
+# 例如: config.yaml 在项目根目录，path: data/his_indicators.csv
+# 则实际路径为: {config_dir}/data/his_indicators.csv

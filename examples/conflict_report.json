@@ -1,0 +1,4310 @@
+{
+  "report_info": {
+    "title": "医院指标口径冲突检测报告",
+    "subtitle": "Metric Conflict Detection Report",
+    "version": "1.0.0",
+    "generated_at": "2026-03-31T14:48:08.542995",
+    "generator": "metric-conflict-detector"
+  },
+  "statistics": {
+    "total_indicators": 264,
+    "total_groups": 19,
+    "total_conflicts": 1,
+    "total_systems": 3,
+    "systems": [
+      "HIS系统",
+      "绩效系统",
+      "质控系统"
+    ],
+    "risk_distribution": {
+      "high": 0,
+      "medium": 1,
+      "low": 0
+    },
+    "difference_rate": {
+      "average": 7.85,
+      "max": 7.85,
+      "min": 7.85
+    },
+    "cross_system_groups": 2,
+    "single_system_groups": 17
+  },
+  "conflicts_by_level": {
+    "high": [],
+    "medium": [
+      {
+        "indicator_name": "平均住院日",
+        "difference_rate": 7.85,
+        "involved_systems": [
+          "HIS系统",
+          "质控系统"
+        ]
+      }
+    ],
+    "low": []
+  },
+  "conflicts": [
+    {
+      "indicator_name": "平均住院日",
+      "involved_systems": [
+        "HIS系统",
+        "质控系统"
+      ],
+      "values": {
+        "HIS系统": 7.0,
+        "质控系统": 7.3
+      },
+      "definition_diff": "[HIS系统] 出院患者占用总床日数/出院人次 (公式: 出院患者占用总床日数÷出院人次) | [HIS系统] 出院患者占用总床日数/出院人次 (公式: 出院患者占用总床日数÷出院人次) | [HIS系统] 出院患者占用总床日数/出院人次 (公式: 出院患者占用总床日数÷出院人次) | [HIS系统] 出院患者占用总床日数/出院人次 (公式: 出院患者占用总床日数÷出院人次) | [HIS系统] 出院患者占用总床日数/出院人次 (公式: 出院患者占用总床日数÷出院人次) | [HIS系统] 出院患者占用总床日数/出院人次 (公式: 出院患者占用总床日数÷出院人次) | [HIS系统] 出院患者占用总床日数/出院人次 (公式: 出院患者占用总床日数÷出院人次) | [HIS系统] 出院患者占用总床日数/出院人次 (公式: 出院患者占用总床日数÷出院人次) | [HIS系统] 出院患者占用总床日数/出院人次 (公式: 出院患者占用总床日数÷出院人次) | [HIS系统] 出院患者占用总床日数/出院人次 (公式: 出院患者占用总床日数÷出院人次) | [HIS系统] 出院患者占用总床日数/出院人次 (公式: 出院患者占用总床日数÷出院人次) | [HIS系统] 出院患者占用总床日数/出院人次 (公式: 出院患者占用总床日数÷出院人次) | [质控系统] 出院患者占用总床日数/出院患者人次 (公式: 出院患者占用总床日数÷出院患者人次) | [质控系统] 出院患者占用总床日数/出院患者人次 (公式: 出院患者占用总床日数÷出院患者人次) | [质控系统] 出院患者占用总床日数/出院患者人次 (公式: 出院患者占用总床日数÷出院患者人次) | [质控系统] 出院患者占用总床日数/出院患者人次 (公式: 出院患者占用总床日数÷出院患者人次) | [质控系统] 出院患者占用总床日数/出院患者人次 (公式: 出院患者占用总床日数÷出院患者人次) | [质控系统] 出院患者占用总床日数/出院患者人次 (公式: 出院患者占用总床日数÷出院患者人次) | [质控系统] 出院患者占用总床日数/出院患者人次 (公式: 出院患者占用总床日数÷出院患者人次) | [质控系统] 出院患者占用总床日数/出院患者人次 (公式: 出院患者占用总床日数÷出院患者人次) | [质控系统] 出院患者占用总床日数/出院患者人次 (公式: 出院患者占用总床日数÷出院患者人次) | [质控系统] 出院患者占用总床日数/出院患者人次 (公式: 出院患者占用总床日数÷出院患者人次) | [质控系统] 出院患者占用总床日数/出院患者人次 (公式: 出院患者占用总床日数÷出院患者人次) | [质控系统] 出院患者占用总床日数/出院患者人次 (公式: 出院患者占用总床日数÷出院患者人次)",
+      "difference_rate": 7.85,
+      "risk_level": "medium",
+      "possible_reasons": [
+        "计算公式存在差异",
+        "数据来源不同: HIS系统, 质控系统",
+        "数据时间窗口不一致"
+      ],
+      "lineage_analysis": "【平均住院日】口径溯源分析\n\n根本原因: 分母统计范围不同\n\n--- 详细分析 ---\n\n1. 计算公式分析:\n   各系统计算公式一致或未提供公式信息\n\n2. 时间窗口分析:\n   时间窗口定义一致\n\n3. 分母定义分析:\n   未检测到明显的分母定义差异\n\n4. 数据来源分析:\n   数据来源多样: HIS系统(其他), 质控系统(质控)。不同系统数据采集口径可能存在固有差异。\n\n--- 建议 ---\n建议联系各系统负责人，确认指标定义是否一致，\n并建立统一的指标口径台账进行管理。",
+      "recommendations": [
+        "核实'平均住院日'在各系统中的计算口径",
+        "建立指标口径台账，明确各系统的统计口径",
+        "定期进行跨系统数据对账，确保数据一致性"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "standard_name": "床位使用率",
+      "indicator_count": 36,
+      "systems": [
+        "HIS系统",
+        "质控系统",
+        "绩效系统"
+      ],
+      "indicators": [
+        {
+          "name": "床位使用率",
+          "value": 93.5,
+          "source_system": "HIS系统",
+          "definition": "实际占用床位数/开放床位数×100%",
+          "formula": "实际占用床位数÷开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 94.2,
+          "source_system": "HIS系统",
+          "definition": "实际占用床位数/开放床位数×100%",
+          "formula": "实际占用床位数÷开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 92.8,
+          "source_system": "HIS系统",
+          "definition": "实际占用床位数/开放床位数×100%",
+          "formula": "实际占用床位数÷开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 91.5,
+          "source_system": "HIS系统",
+          "definition": "实际占用床位数/开放床位数×100%",
+          "formula": "实际占用床位数÷开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 90.2,
+          "source_system": "HIS系统",
+          "definition": "实际占用床位数/开放床位数×100%",
+          "formula": "实际占用床位数÷开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 89.8,
+          "source_system": "HIS系统",
+          "definition": "实际占用床位数/开放床位数×100%",
+          "formula": "实际占用床位数÷开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 95.6,
+          "source_system": "HIS系统",
+          "definition": "实际占用床位数/开放床位数×100%",
+          "formula": "实际占用床位数÷开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 96.2,
+          "source_system": "HIS系统",
+          "definition": "实际占用床位数/开放床位数×100%",
+          "formula": "实际占用床位数÷开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 94.8,
+          "source_system": "HIS系统",
+          "definition": "实际占用床位数/开放床位数×100%",
+          "formula": "实际占用床位数÷开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 93.2,
+          "source_system": "HIS系统",
+          "definition": "实际占用床位数/开放床位数×100%",
+          "formula": "实际占用床位数÷开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 91.8,
+          "source_system": "HIS系统",
+          "definition": "实际占用床位数/开放床位数×100%",
+          "formula": "实际占用床位数÷开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 90.5,
+          "source_system": "HIS系统",
+          "definition": "实际占用床位数/开放床位数×100%",
+          "formula": "实际占用床位数÷开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 94.2,
+          "source_system": "绩效系统",
+          "definition": "实际占用总床日数/日历天数/计划床位数×100%",
+          "formula": "实际占用总床日数÷日历天数÷计划床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 95.0,
+          "source_system": "绩效系统",
+          "definition": "实际占用总床日数/日历天数/计划床位数×100%",
+          "formula": "实际占用总床日数÷日历天数÷计划床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 93.5,
+          "source_system": "绩效系统",
+          "definition": "实际占用总床日数/日历天数/计划床位数×100%",
+          "formula": "实际占用总床日数÷日历天数÷计划床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 92.0,
+          "source_system": "绩效系统",
+          "definition": "实际占用总床日数/日历天数/计划床位数×100%",
+          "formula": "实际占用总床日数÷日历天数÷计划床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 91.0,
+          "source_system": "绩效系统",
+          "definition": "实际占用总床日数/日历天数/计划床位数×100%",
+          "formula": "实际占用总床日数÷日历天数÷计划床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 90.5,
+          "source_system": "绩效系统",
+          "definition": "实际占用总床日数/日历天数/计划床位数×100%",
+          "formula": "实际占用总床日数÷日历天数÷计划床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 96.8,
+          "source_system": "绩效系统",
+          "definition": "实际占用总床日数/日历天数/计划床位数×100%",
+          "formula": "实际占用总床日数÷日历天数÷计划床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 97.5,
+          "source_system": "绩效系统",
+          "definition": "实际占用总床日数/日历天数/计划床位数×100%",
+          "formula": "实际占用总床日数÷日历天数÷计划床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 95.8,
+          "source_system": "绩效系统",
+          "definition": "实际占用总床日数/日历天数/计划床位数×100%",
+          "formula": "实际占用总床日数÷日历天数÷计划床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 94.5,
+          "source_system": "绩效系统",
+          "definition": "实际占用总床日数/日历天数/计划床位数×100%",
+          "formula": "实际占用总床日数÷日历天数÷计划床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 92.8,
+          "source_system": "绩效系统",
+          "definition": "实际占用总床日数/日历天数/计划床位数×100%",
+          "formula": "实际占用总床日数÷日历天数÷计划床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 91.5,
+          "source_system": "绩效系统",
+          "definition": "实际占用总床日数/日历天数/计划床位数×100%",
+          "formula": "实际占用总床日数÷日历天数÷计划床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 95.8,
+          "source_system": "质控系统",
+          "definition": "出院患者占用床日数/实际开放床位数×100%",
+          "formula": "出院患者占用床日数÷实际开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 96.5,
+          "source_system": "质控系统",
+          "definition": "出院患者占用床日数/实际开放床位数×100%",
+          "formula": "出院患者占用床日数÷实际开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 94.5,
+          "source_system": "质控系统",
+          "definition": "出院患者占用床日数/实际开放床位数×100%",
+          "formula": "出院患者占用床日数÷实际开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 93.2,
+          "source_system": "质控系统",
+          "definition": "出院患者占用床日数/实际开放床位数×100%",
+          "formula": "出院患者占用床日数÷实际开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 92.5,
+          "source_system": "质控系统",
+          "definition": "出院患者占用床日数/实际开放床位数×100%",
+          "formula": "出院患者占用床日数÷实际开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 91.8,
+          "source_system": "质控系统",
+          "definition": "出院患者占用床日数/实际开放床位数×100%",
+          "formula": "出院患者占用床日数÷实际开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 97.5,
+          "source_system": "质控系统",
+          "definition": "出院患者占用床日数/实际开放床位数×100%",
+          "formula": "出院患者占用床日数÷实际开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 98.2,
+          "source_system": "质控系统",
+          "definition": "出院患者占用床日数/实际开放床位数×100%",
+          "formula": "出院患者占用床日数÷实际开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 96.8,
+          "source_system": "质控系统",
+          "definition": "出院患者占用床日数/实际开放床位数×100%",
+          "formula": "出院患者占用床日数÷实际开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 95.5,
+          "source_system": "质控系统",
+          "definition": "出院患者占用床日数/实际开放床位数×100%",
+          "formula": "出院患者占用床日数÷实际开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 93.8,
+          "source_system": "质控系统",
+          "definition": "出院患者占用床日数/实际开放床位数×100%",
+          "formula": "出院患者占用床日数÷实际开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "床位使用率",
+          "value": 92.5,
+          "source_system": "质控系统",
+          "definition": "出院患者占用床日数/实际开放床位数×100%",
+          "formula": "出院患者占用床日数÷实际开放床位数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "HIS系统": [
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率"
+        ],
+        "绩效系统": [
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率"
+        ],
+        "质控系统": [
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率",
+          "床位使用率"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "平均住院日",
+      "indicator_count": 24,
+      "systems": [
+        "HIS系统",
+        "质控系统"
+      ],
+      "indicators": [
+        {
+          "name": "平均住院日",
+          "value": 7.2,
+          "source_system": "HIS系统",
+          "definition": "出院患者占用总床日数/出院人次",
+          "formula": "出院患者占用总床日数÷出院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.1,
+          "source_system": "HIS系统",
+          "definition": "出院患者占用总床日数/出院人次",
+          "formula": "出院患者占用总床日数÷出院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.3,
+          "source_system": "HIS系统",
+          "definition": "出院患者占用总床日数/出院人次",
+          "formula": "出院患者占用总床日数÷出院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.0,
+          "source_system": "HIS系统",
+          "definition": "出院患者占用总床日数/出院人次",
+          "formula": "出院患者占用总床日数÷出院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 6.9,
+          "source_system": "HIS系统",
+          "definition": "出院患者占用总床日数/出院人次",
+          "formula": "出院患者占用总床日数÷出院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 6.8,
+          "source_system": "HIS系统",
+          "definition": "出院患者占用总床日数/出院人次",
+          "formula": "出院患者占用总床日数÷出院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.5,
+          "source_system": "HIS系统",
+          "definition": "出院患者占用总床日数/出院人次",
+          "formula": "出院患者占用总床日数÷出院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.6,
+          "source_system": "HIS系统",
+          "definition": "出院患者占用总床日数/出院人次",
+          "formula": "出院患者占用总床日数÷出院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.4,
+          "source_system": "HIS系统",
+          "definition": "出院患者占用总床日数/出院人次",
+          "formula": "出院患者占用总床日数÷出院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.2,
+          "source_system": "HIS系统",
+          "definition": "出院患者占用总床日数/出院人次",
+          "formula": "出院患者占用总床日数÷出院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.1,
+          "source_system": "HIS系统",
+          "definition": "出院患者占用总床日数/出院人次",
+          "formula": "出院患者占用总床日数÷出院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.0,
+          "source_system": "HIS系统",
+          "definition": "出院患者占用总床日数/出院人次",
+          "formula": "出院患者占用总床日数÷出院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.5,
+          "source_system": "质控系统",
+          "definition": "出院患者占用总床日数/出院患者人次",
+          "formula": "出院患者占用总床日数÷出院患者人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.4,
+          "source_system": "质控系统",
+          "definition": "出院患者占用总床日数/出院患者人次",
+          "formula": "出院患者占用总床日数÷出院患者人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.6,
+          "source_system": "质控系统",
+          "definition": "出院患者占用总床日数/出院患者人次",
+          "formula": "出院患者占用总床日数÷出院患者人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.3,
+          "source_system": "质控系统",
+          "definition": "出院患者占用总床日数/出院患者人次",
+          "formula": "出院患者占用总床日数÷出院患者人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.2,
+          "source_system": "质控系统",
+          "definition": "出院患者占用总床日数/出院患者人次",
+          "formula": "出院患者占用总床日数÷出院患者人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.1,
+          "source_system": "质控系统",
+          "definition": "出院患者占用总床日数/出院患者人次",
+          "formula": "出院患者占用总床日数÷出院患者人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.8,
+          "source_system": "质控系统",
+          "definition": "出院患者占用总床日数/出院患者人次",
+          "formula": "出院患者占用总床日数÷出院患者人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.9,
+          "source_system": "质控系统",
+          "definition": "出院患者占用总床日数/出院患者人次",
+          "formula": "出院患者占用总床日数÷出院患者人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.7,
+          "source_system": "质控系统",
+          "definition": "出院患者占用总床日数/出院患者人次",
+          "formula": "出院患者占用总床日数÷出院患者人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.5,
+          "source_system": "质控系统",
+          "definition": "出院患者占用总床日数/出院患者人次",
+          "formula": "出院患者占用总床日数÷出院患者人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.4,
+          "source_system": "质控系统",
+          "definition": "出院患者占用总床日数/出院患者人次",
+          "formula": "出院患者占用总床日数÷出院患者人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "平均住院日",
+          "value": 7.3,
+          "source_system": "质控系统",
+          "definition": "出院患者占用总床日数/出院患者人次",
+          "formula": "出院患者占用总床日数÷出院患者人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "天",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "HIS系统": [
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日"
+        ],
+        "质控系统": [
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日",
+          "平均住院日"
+        ]
+      },
+      "has_conflict": true
+    },
+    {
+      "standard_name": "人均利润率",
+      "indicator_count": 12,
+      "systems": [
+        "绩效系统"
+      ],
+      "indicators": [
+        {
+          "name": "人均利润率",
+          "value": 18.2,
+          "source_system": "绩效系统",
+          "definition": "收支结余/职工人数×100%",
+          "formula": "收支结余÷职工人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "人均利润率",
+          "value": 17.8,
+          "source_system": "绩效系统",
+          "definition": "收支结余/职工人数×100%",
+          "formula": "收支结余÷职工人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "人均利润率",
+          "value": 19.5,
+          "source_system": "绩效系统",
+          "definition": "收支结余/职工人数×100%",
+          "formula": "收支结余÷职工人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "人均利润率",
+          "value": 20.2,
+          "source_system": "绩效系统",
+          "definition": "收支结余/职工人数×100%",
+          "formula": "收支结余÷职工人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "人均利润率",
+          "value": 21.5,
+          "source_system": "绩效系统",
+          "definition": "收支结余/职工人数×100%",
+          "formula": "收支结余÷职工人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "人均利润率",
+          "value": 22.8,
+          "source_system": "绩效系统",
+          "definition": "收支结余/职工人数×100%",
+          "formula": "收支结余÷职工人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "人均利润率",
+          "value": 16.5,
+          "source_system": "绩效系统",
+          "definition": "收支结余/职工人数×100%",
+          "formula": "收支结余÷职工人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "人均利润率",
+          "value": 15.8,
+          "source_system": "绩效系统",
+          "definition": "收支结余/职工人数×100%",
+          "formula": "收支结余÷职工人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "人均利润率",
+          "value": 18.5,
+          "source_system": "绩效系统",
+          "definition": "收支结余/职工人数×100%",
+          "formula": "收支结余÷职工人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "人均利润率",
+          "value": 19.2,
+          "source_system": "绩效系统",
+          "definition": "收支结余/职工人数×100%",
+          "formula": "收支结余÷职工人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "人均利润率",
+          "value": 18.8,
+          "source_system": "绩效系统",
+          "definition": "收支结余/职工人数×100%",
+          "formula": "收支结余÷职工人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "人均利润率",
+          "value": 17.5,
+          "source_system": "绩效系统",
+          "definition": "收支结余/职工人数×100%",
+          "formula": "收支结余÷职工人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "绩效系统": [
+          "人均利润率",
+          "人均利润率",
+          "人均利润率",
+          "人均利润率",
+          "人均利润率",
+          "人均利润率",
+          "人均利润率",
+          "人均利润率",
+          "人均利润率",
+          "人均利润率",
+          "人均利润率",
+          "人均利润率"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "手术量",
+      "indicator_count": 12,
+      "systems": [
+        "绩效系统"
+      ],
+      "indicators": [
+        {
+          "name": "手术量",
+          "value": 1850.0,
+          "source_system": "绩效系统",
+          "definition": "月度手术总台次（含门诊手术）",
+          "formula": "手术室记录台次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "台次",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "手术量",
+          "value": 1720.0,
+          "source_system": "绩效系统",
+          "definition": "月度手术总台次（含门诊手术）",
+          "formula": "手术室记录台次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "台次",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "手术量",
+          "value": 1980.0,
+          "source_system": "绩效系统",
+          "definition": "月度手术总台次（含门诊手术）",
+          "formula": "手术室记录台次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "台次",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "手术量",
+          "value": 2050.0,
+          "source_system": "绩效系统",
+          "definition": "月度手术总台次（含门诊手术）",
+          "formula": "手术室记录台次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "台次",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "手术量",
+          "value": 2180.0,
+          "source_system": "绩效系统",
+          "definition": "月度手术总台次（含门诊手术）",
+          "formula": "手术室记录台次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "台次",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "手术量",
+          "value": 2320.0,
+          "source_system": "绩效系统",
+          "definition": "月度手术总台次（含门诊手术）",
+          "formula": "手术室记录台次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "台次",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "手术量",
+          "value": 2520.0,
+          "source_system": "绩效系统",
+          "definition": "月度手术总台次（含门诊手术）",
+          "formula": "手术室记录台次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "台次",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "手术量",
+          "value": 2680.0,
+          "source_system": "绩效系统",
+          "definition": "月度手术总台次（含门诊手术）",
+          "formula": "手术室记录台次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "台次",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "手术量",
+          "value": 2380.0,
+          "source_system": "绩效系统",
+          "definition": "月度手术总台次（含门诊手术）",
+          "formula": "手术室记录台次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "台次",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "手术量",
+          "value": 2150.0,
+          "source_system": "绩效系统",
+          "definition": "月度手术总台次（含门诊手术）",
+          "formula": "手术室记录台次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "台次",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "手术量",
+          "value": 1980.0,
+          "source_system": "绩效系统",
+          "definition": "月度手术总台次（含门诊手术）",
+          "formula": "手术室记录台次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "台次",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "手术量",
+          "value": 1820.0,
+          "source_system": "绩效系统",
+          "definition": "月度手术总台次（含门诊手术）",
+          "formula": "手术室记录台次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "台次",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "绩效系统": [
+          "手术量",
+          "手术量",
+          "手术量",
+          "手术量",
+          "手术量",
+          "手术量",
+          "手术量",
+          "手术量",
+          "手术量",
+          "手术量",
+          "手术量",
+          "手术量"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "耗占比",
+      "indicator_count": 12,
+      "systems": [
+        "绩效系统"
+      ],
+      "indicators": [
+        {
+          "name": "耗占比",
+          "value": 32.5,
+          "source_system": "绩效系统",
+          "definition": "耗材收入/医疗收入×100%",
+          "formula": "耗材收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "耗占比",
+          "value": 32.8,
+          "source_system": "绩效系统",
+          "definition": "耗材收入/医疗收入×100%",
+          "formula": "耗材收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "耗占比",
+          "value": 33.2,
+          "source_system": "绩效系统",
+          "definition": "耗材收入/医疗收入×100%",
+          "formula": "耗材收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "耗占比",
+          "value": 31.8,
+          "source_system": "绩效系统",
+          "definition": "耗材收入/医疗收入×100%",
+          "formula": "耗材收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "耗占比",
+          "value": 31.2,
+          "source_system": "绩效系统",
+          "definition": "耗材收入/医疗收入×100%",
+          "formula": "耗材收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "耗占比",
+          "value": 30.8,
+          "source_system": "绩效系统",
+          "definition": "耗材收入/医疗收入×100%",
+          "formula": "耗材收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "耗占比",
+          "value": 34.5,
+          "source_system": "绩效系统",
+          "definition": "耗材收入/医疗收入×100%",
+          "formula": "耗材收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "耗占比",
+          "value": 35.2,
+          "source_system": "绩效系统",
+          "definition": "耗材收入/医疗收入×100%",
+          "formula": "耗材收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "耗占比",
+          "value": 33.8,
+          "source_system": "绩效系统",
+          "definition": "耗材收入/医疗收入×100%",
+          "formula": "耗材收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "耗占比",
+          "value": 32.5,
+          "source_system": "绩效系统",
+          "definition": "耗材收入/医疗收入×100%",
+          "formula": "耗材收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "耗占比",
+          "value": 31.8,
+          "source_system": "绩效系统",
+          "definition": "耗材收入/医疗收入×100%",
+          "formula": "耗材收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "耗占比",
+          "value": 31.2,
+          "source_system": "绩效系统",
+          "definition": "耗材收入/医疗收入×100%",
+          "formula": "耗材收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "绩效系统": [
+          "耗占比",
+          "耗占比",
+          "耗占比",
+          "耗占比",
+          "耗占比",
+          "耗占比",
+          "耗占比",
+          "耗占比",
+          "耗占比",
+          "耗占比",
+          "耗占比",
+          "耗占比"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "手术并发症发生率",
+      "indicator_count": 12,
+      "systems": [
+        "质控系统"
+      ],
+      "indicators": [
+        {
+          "name": "手术并发症发生率",
+          "value": 2.8,
+          "source_system": "质控系统",
+          "definition": "手术并发症人数/手术总人数×100%",
+          "formula": "手术并发症人数÷手术总人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "手术并发症发生率",
+          "value": 2.6,
+          "source_system": "质控系统",
+          "definition": "手术并发症人数/手术总人数×100%",
+          "formula": "手术并发症人数÷手术总人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "手术并发症发生率",
+          "value": 2.9,
+          "source_system": "质控系统",
+          "definition": "手术并发症人数/手术总人数×100%",
+          "formula": "手术并发症人数÷手术总人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "手术并发症发生率",
+          "value": 2.5,
+          "source_system": "质控系统",
+          "definition": "手术并发症人数/手术总人数×100%",
+          "formula": "手术并发症人数÷手术总人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "手术并发症发生率",
+          "value": 2.4,
+          "source_system": "质控系统",
+          "definition": "手术并发症人数/手术总人数×100%",
+          "formula": "手术并发症人数÷手术总人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "手术并发症发生率",
+          "value": 2.3,
+          "source_system": "质控系统",
+          "definition": "手术并发症人数/手术总人数×100%",
+          "formula": "手术并发症人数÷手术总人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "手术并发症发生率",
+          "value": 3.1,
+          "source_system": "质控系统",
+          "definition": "手术并发症人数/手术总人数×100%",
+          "formula": "手术并发症人数÷手术总人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "手术并发症发生率",
+          "value": 3.3,
+          "source_system": "质控系统",
+          "definition": "手术并发症人数/手术总人数×100%",
+          "formula": "手术并发症人数÷手术总人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "手术并发症发生率",
+          "value": 2.9,
+          "source_system": "质控系统",
+          "definition": "手术并发症人数/手术总人数×100%",
+          "formula": "手术并发症人数÷手术总人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "手术并发症发生率",
+          "value": 2.7,
+          "source_system": "质控系统",
+          "definition": "手术并发症人数/手术总人数×100%",
+          "formula": "手术并发症人数÷手术总人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "手术并发症发生率",
+          "value": 2.5,
+          "source_system": "质控系统",
+          "definition": "手术并发症人数/手术总人数×100%",
+          "formula": "手术并发症人数÷手术总人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "手术并发症发生率",
+          "value": 2.4,
+          "source_system": "质控系统",
+          "definition": "手术并发症人数/手术总人数×100%",
+          "formula": "手术并发症人数÷手术总人数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "质控系统": [
+          "手术并发症发生率",
+          "手术并发症发生率",
+          "手术并发症发生率",
+          "手术并发症发生率",
+          "手术并发症发生率",
+          "手术并发症发生率",
+          "手术并发症发生率",
+          "手术并发症发生率",
+          "手术并发症发生率",
+          "手术并发症发生率",
+          "手术并发症发生率",
+          "手术并发症发生率"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "门诊均次费用",
+      "indicator_count": 12,
+      "systems": [
+        "绩效系统"
+      ],
+      "indicators": [
+        {
+          "name": "门诊均次费用",
+          "value": 285.6,
+          "source_system": "绩效系统",
+          "definition": "门诊总收入/门诊人次",
+          "formula": "门诊总收入÷门诊人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊均次费用",
+          "value": 292.3,
+          "source_system": "绩效系统",
+          "definition": "门诊总收入/门诊人次",
+          "formula": "门诊总收入÷门诊人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊均次费用",
+          "value": 278.9,
+          "source_system": "绩效系统",
+          "definition": "门诊总收入/门诊人次",
+          "formula": "门诊总收入÷门诊人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊均次费用",
+          "value": 268.5,
+          "source_system": "绩效系统",
+          "definition": "门诊总收入/门诊人次",
+          "formula": "门诊总收入÷门诊人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊均次费用",
+          "value": 265.8,
+          "source_system": "绩效系统",
+          "definition": "门诊总收入/门诊人次",
+          "formula": "门诊总收入÷门诊人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊均次费用",
+          "value": 258.2,
+          "source_system": "绩效系统",
+          "definition": "门诊总收入/门诊人次",
+          "formula": "门诊总收入÷门诊人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊均次费用",
+          "value": 305.8,
+          "source_system": "绩效系统",
+          "definition": "门诊总收入/门诊人次",
+          "formula": "门诊总收入÷门诊人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊均次费用",
+          "value": 318.5,
+          "source_system": "绩效系统",
+          "definition": "门诊总收入/门诊人次",
+          "formula": "门诊总收入÷门诊人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊均次费用",
+          "value": 295.2,
+          "source_system": "绩效系统",
+          "definition": "门诊总收入/门诊人次",
+          "formula": "门诊总收入÷门诊人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊均次费用",
+          "value": 282.5,
+          "source_system": "绩效系统",
+          "definition": "门诊总收入/门诊人次",
+          "formula": "门诊总收入÷门诊人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊均次费用",
+          "value": 275.8,
+          "source_system": "绩效系统",
+          "definition": "门诊总收入/门诊人次",
+          "formula": "门诊总收入÷门诊人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊均次费用",
+          "value": 268.5,
+          "source_system": "绩效系统",
+          "definition": "门诊总收入/门诊人次",
+          "formula": "门诊总收入÷门诊人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "绩效系统": [
+          "门诊均次费用",
+          "门诊均次费用",
+          "门诊均次费用",
+          "门诊均次费用",
+          "门诊均次费用",
+          "门诊均次费用",
+          "门诊均次费用",
+          "门诊均次费用",
+          "门诊均次费用",
+          "门诊均次费用",
+          "门诊均次费用",
+          "门诊均次费用"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "病床周转次数",
+      "indicator_count": 12,
+      "systems": [
+        "HIS系统"
+      ],
+      "indicators": [
+        {
+          "name": "病床周转次数",
+          "value": 8.5,
+          "source_system": "HIS系统",
+          "definition": "出院人次/平均开放床位数",
+          "formula": "出院人次÷平均开放床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "病床周转次数",
+          "value": 8.2,
+          "source_system": "HIS系统",
+          "definition": "出院人次/平均开放床位数",
+          "formula": "出院人次÷平均开放床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "病床周转次数",
+          "value": 8.7,
+          "source_system": "HIS系统",
+          "definition": "出院人次/平均开放床位数",
+          "formula": "出院人次÷平均开放床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "病床周转次数",
+          "value": 8.6,
+          "source_system": "HIS系统",
+          "definition": "出院人次/平均开放床位数",
+          "formula": "出院人次÷平均开放床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "病床周转次数",
+          "value": 8.8,
+          "source_system": "HIS系统",
+          "definition": "出院人次/平均开放床位数",
+          "formula": "出院人次÷平均开放床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "病床周转次数",
+          "value": 9.1,
+          "source_system": "HIS系统",
+          "definition": "出院人次/平均开放床位数",
+          "formula": "出院人次÷平均开放床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "病床周转次数",
+          "value": 9.4,
+          "source_system": "HIS系统",
+          "definition": "出院人次/平均开放床位数",
+          "formula": "出院人次÷平均开放床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "病床周转次数",
+          "value": 9.6,
+          "source_system": "HIS系统",
+          "definition": "出院人次/平均开放床位数",
+          "formula": "出院人次÷平均开放床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "病床周转次数",
+          "value": 9.2,
+          "source_system": "HIS系统",
+          "definition": "出院人次/平均开放床位数",
+          "formula": "出院人次÷平均开放床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "病床周转次数",
+          "value": 8.9,
+          "source_system": "HIS系统",
+          "definition": "出院人次/平均开放床位数",
+          "formula": "出院人次÷平均开放床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "病床周转次数",
+          "value": 8.6,
+          "source_system": "HIS系统",
+          "definition": "出院人次/平均开放床位数",
+          "formula": "出院人次÷平均开放床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "病床周转次数",
+          "value": 8.5,
+          "source_system": "HIS系统",
+          "definition": "出院人次/平均开放床位数",
+          "formula": "出院人次÷平均开放床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "HIS系统": [
+          "病床周转次数",
+          "病床周转次数",
+          "病床周转次数",
+          "病床周转次数",
+          "病床周转次数",
+          "病床周转次数",
+          "病床周转次数",
+          "病床周转次数",
+          "病床周转次数",
+          "病床周转次数",
+          "病床周转次数",
+          "病床周转次数"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "住院死亡率",
+      "indicator_count": 12,
+      "systems": [
+        "质控系统"
+      ],
+      "indicators": [
+        {
+          "name": "住院死亡率",
+          "value": 0.85,
+          "source_system": "质控系统",
+          "definition": "住院死亡人数/出院患者总数×100%",
+          "formula": "住院死亡人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "住院死亡率",
+          "value": 0.82,
+          "source_system": "质控系统",
+          "definition": "住院死亡人数/出院患者总数×100%",
+          "formula": "住院死亡人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "住院死亡率",
+          "value": 0.88,
+          "source_system": "质控系统",
+          "definition": "住院死亡人数/出院患者总数×100%",
+          "formula": "住院死亡人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "住院死亡率",
+          "value": 0.79,
+          "source_system": "质控系统",
+          "definition": "住院死亡人数/出院患者总数×100%",
+          "formula": "住院死亡人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "住院死亡率",
+          "value": 0.75,
+          "source_system": "质控系统",
+          "definition": "住院死亡人数/出院患者总数×100%",
+          "formula": "住院死亡人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "住院死亡率",
+          "value": 0.72,
+          "source_system": "质控系统",
+          "definition": "住院死亡人数/出院患者总数×100%",
+          "formula": "住院死亡人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "住院死亡率",
+          "value": 0.95,
+          "source_system": "质控系统",
+          "definition": "住院死亡人数/出院患者总数×100%",
+          "formula": "住院死亡人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "住院死亡率",
+          "value": 0.98,
+          "source_system": "质控系统",
+          "definition": "住院死亡人数/出院患者总数×100%",
+          "formula": "住院死亡人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "住院死亡率",
+          "value": 0.91,
+          "source_system": "质控系统",
+          "definition": "住院死亡人数/出院患者总数×100%",
+          "formula": "住院死亡人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "住院死亡率",
+          "value": 0.86,
+          "source_system": "质控系统",
+          "definition": "住院死亡人数/出院患者总数×100%",
+          "formula": "住院死亡人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "住院死亡率",
+          "value": 0.83,
+          "source_system": "质控系统",
+          "definition": "住院死亡人数/出院患者总数×100%",
+          "formula": "住院死亡人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "住院死亡率",
+          "value": 0.78,
+          "source_system": "质控系统",
+          "definition": "住院死亡人数/出院患者总数×100%",
+          "formula": "住院死亡人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "质控系统": [
+          "住院死亡率",
+          "住院死亡率",
+          "住院死亡率",
+          "住院死亡率",
+          "住院死亡率",
+          "住院死亡率",
+          "住院死亡率",
+          "住院死亡率",
+          "住院死亡率",
+          "住院死亡率",
+          "住院死亡率",
+          "住院死亡率"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "抗菌药物使用率",
+      "indicator_count": 12,
+      "systems": [
+        "质控系统"
+      ],
+      "indicators": [
+        {
+          "name": "抗菌药物使用率",
+          "value": 52.3,
+          "source_system": "质控系统",
+          "definition": "使用抗菌药物患者数/总患者数×100%",
+          "formula": "使用抗菌药物患者数÷总患者数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "抗菌药物使用率",
+          "value": 51.8,
+          "source_system": "质控系统",
+          "definition": "使用抗菌药物患者数/总患者数×100%",
+          "formula": "使用抗菌药物患者数÷总患者数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "抗菌药物使用率",
+          "value": 53.5,
+          "source_system": "质控系统",
+          "definition": "使用抗菌药物患者数/总患者数×100%",
+          "formula": "使用抗菌药物患者数÷总患者数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "抗菌药物使用率",
+          "value": 50.2,
+          "source_system": "质控系统",
+          "definition": "使用抗菌药物患者数/总患者数×100%",
+          "formula": "使用抗菌药物患者数÷总患者数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "抗菌药物使用率",
+          "value": 49.8,
+          "source_system": "质控系统",
+          "definition": "使用抗菌药物患者数/总患者数×100%",
+          "formula": "使用抗菌药物患者数÷总患者数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "抗菌药物使用率",
+          "value": 48.5,
+          "source_system": "质控系统",
+          "definition": "使用抗菌药物患者数/总患者数×100%",
+          "formula": "使用抗菌药物患者数÷总患者数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "抗菌药物使用率",
+          "value": 55.8,
+          "source_system": "质控系统",
+          "definition": "使用抗菌药物患者数/总患者数×100%",
+          "formula": "使用抗菌药物患者数÷总患者数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "抗菌药物使用率",
+          "value": 56.2,
+          "source_system": "质控系统",
+          "definition": "使用抗菌药物患者数/总患者数×100%",
+          "formula": "使用抗菌药物患者数÷总患者数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "抗菌药物使用率",
+          "value": 54.2,
+          "source_system": "质控系统",
+          "definition": "使用抗菌药物患者数/总患者数×100%",
+          "formula": "使用抗菌药物患者数÷总患者数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "抗菌药物使用率",
+          "value": 52.8,
+          "source_system": "质控系统",
+          "definition": "使用抗菌药物患者数/总患者数×100%",
+          "formula": "使用抗菌药物患者数÷总患者数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "抗菌药物使用率",
+          "value": 51.5,
+          "source_system": "质控系统",
+          "definition": "使用抗菌药物患者数/总患者数×100%",
+          "formula": "使用抗菌药物患者数÷总患者数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "抗菌药物使用率",
+          "value": 50.5,
+          "source_system": "质控系统",
+          "definition": "使用抗菌药物患者数/总患者数×100%",
+          "formula": "使用抗菌药物患者数÷总患者数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "质控系统": [
+          "抗菌药物使用率",
+          "抗菌药物使用率",
+          "抗菌药物使用率",
+          "抗菌药物使用率",
+          "抗菌药物使用率",
+          "抗菌药物使用率",
+          "抗菌药物使用率",
+          "抗菌药物使用率",
+          "抗菌药物使用率",
+          "抗菌药物使用率",
+          "抗菌药物使用率",
+          "抗菌药物使用率"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "药占比",
+      "indicator_count": 12,
+      "systems": [
+        "质控系统"
+      ],
+      "indicators": [
+        {
+          "name": "药占比",
+          "value": 28.5,
+          "source_system": "质控系统",
+          "definition": "药品收入/医疗收入×100%",
+          "formula": "药品收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "药占比",
+          "value": 28.2,
+          "source_system": "质控系统",
+          "definition": "药品收入/医疗收入×100%",
+          "formula": "药品收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "药占比",
+          "value": 28.9,
+          "source_system": "质控系统",
+          "definition": "药品收入/医疗收入×100%",
+          "formula": "药品收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "药占比",
+          "value": 27.8,
+          "source_system": "质控系统",
+          "definition": "药品收入/医疗收入×100%",
+          "formula": "药品收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "药占比",
+          "value": 27.5,
+          "source_system": "质控系统",
+          "definition": "药品收入/医疗收入×100%",
+          "formula": "药品收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "药占比",
+          "value": 27.2,
+          "source_system": "质控系统",
+          "definition": "药品收入/医疗收入×100%",
+          "formula": "药品收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "药占比",
+          "value": 29.2,
+          "source_system": "质控系统",
+          "definition": "药品收入/医疗收入×100%",
+          "formula": "药品收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "药占比",
+          "value": 29.5,
+          "source_system": "质控系统",
+          "definition": "药品收入/医疗收入×100%",
+          "formula": "药品收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "药占比",
+          "value": 28.8,
+          "source_system": "质控系统",
+          "definition": "药品收入/医疗收入×100%",
+          "formula": "药品收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "药占比",
+          "value": 28.3,
+          "source_system": "质控系统",
+          "definition": "药品收入/医疗收入×100%",
+          "formula": "药品收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "药占比",
+          "value": 27.9,
+          "source_system": "质控系统",
+          "definition": "药品收入/医疗收入×100%",
+          "formula": "药品收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "药占比",
+          "value": 27.6,
+          "source_system": "质控系统",
+          "definition": "药品收入/医疗收入×100%",
+          "formula": "药品收入÷医疗收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "质控系统": [
+          "药占比",
+          "药占比",
+          "药占比",
+          "药占比",
+          "药占比",
+          "药占比",
+          "药占比",
+          "药占比",
+          "药占比",
+          "药占比",
+          "药占比",
+          "药占比"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "住院均次费用",
+      "indicator_count": 12,
+      "systems": [
+        "绩效系统"
+      ],
+      "indicators": [
+        {
+          "name": "住院均次费用",
+          "value": 12850.0,
+          "source_system": "绩效系统",
+          "definition": "住院总收入/住院人次",
+          "formula": "住院总收入÷住院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "住院均次费用",
+          "value": 13120.0,
+          "source_system": "绩效系统",
+          "definition": "住院总收入/住院人次",
+          "formula": "住院总收入÷住院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "住院均次费用",
+          "value": 12580.0,
+          "source_system": "绩效系统",
+          "definition": "住院总收入/住院人次",
+          "formula": "住院总收入÷住院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "住院均次费用",
+          "value": 12250.0,
+          "source_system": "绩效系统",
+          "definition": "住院总收入/住院人次",
+          "formula": "住院总收入÷住院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "住院均次费用",
+          "value": 11980.0,
+          "source_system": "绩效系统",
+          "definition": "住院总收入/住院人次",
+          "formula": "住院总收入÷住院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "住院均次费用",
+          "value": 11560.0,
+          "source_system": "绩效系统",
+          "definition": "住院总收入/住院人次",
+          "formula": "住院总收入÷住院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "住院均次费用",
+          "value": 13850.0,
+          "source_system": "绩效系统",
+          "definition": "住院总收入/住院人次",
+          "formula": "住院总收入÷住院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "住院均次费用",
+          "value": 14280.0,
+          "source_system": "绩效系统",
+          "definition": "住院总收入/住院人次",
+          "formula": "住院总收入÷住院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "住院均次费用",
+          "value": 13560.0,
+          "source_system": "绩效系统",
+          "definition": "住院总收入/住院人次",
+          "formula": "住院总收入÷住院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "住院均次费用",
+          "value": 13020.0,
+          "source_system": "绩效系统",
+          "definition": "住院总收入/住院人次",
+          "formula": "住院总收入÷住院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "住院均次费用",
+          "value": 12650.0,
+          "source_system": "绩效系统",
+          "definition": "住院总收入/住院人次",
+          "formula": "住院总收入÷住院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "住院均次费用",
+          "value": 12280.0,
+          "source_system": "绩效系统",
+          "definition": "住院总收入/住院人次",
+          "formula": "住院总收入÷住院人次",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "元",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "绩效系统": [
+          "住院均次费用",
+          "住院均次费用",
+          "住院均次费用",
+          "住院均次费用",
+          "住院均次费用",
+          "住院均次费用",
+          "住院均次费用",
+          "住院均次费用",
+          "住院均次费用",
+          "住院均次费用",
+          "住院均次费用",
+          "住院均次费用"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "床位周转率",
+      "indicator_count": 12,
+      "systems": [
+        "绩效系统"
+      ],
+      "indicators": [
+        {
+          "name": "床位周转率",
+          "value": 1.42,
+          "source_system": "绩效系统",
+          "definition": "出院人次/平均床位数",
+          "formula": "出院人次÷平均床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位周转率",
+          "value": 1.38,
+          "source_system": "绩效系统",
+          "definition": "出院人次/平均床位数",
+          "formula": "出院人次÷平均床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位周转率",
+          "value": 1.45,
+          "source_system": "绩效系统",
+          "definition": "出院人次/平均床位数",
+          "formula": "出院人次÷平均床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位周转率",
+          "value": 1.48,
+          "source_system": "绩效系统",
+          "definition": "出院人次/平均床位数",
+          "formula": "出院人次÷平均床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位周转率",
+          "value": 1.52,
+          "source_system": "绩效系统",
+          "definition": "出院人次/平均床位数",
+          "formula": "出院人次÷平均床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位周转率",
+          "value": 1.58,
+          "source_system": "绩效系统",
+          "definition": "出院人次/平均床位数",
+          "formula": "出院人次÷平均床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位周转率",
+          "value": 1.68,
+          "source_system": "绩效系统",
+          "definition": "出院人次/平均床位数",
+          "formula": "出院人次÷平均床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位周转率",
+          "value": 1.75,
+          "source_system": "绩效系统",
+          "definition": "出院人次/平均床位数",
+          "formula": "出院人次÷平均床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位周转率",
+          "value": 1.62,
+          "source_system": "绩效系统",
+          "definition": "出院人次/平均床位数",
+          "formula": "出院人次÷平均床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位周转率",
+          "value": 1.55,
+          "source_system": "绩效系统",
+          "definition": "出院人次/平均床位数",
+          "formula": "出院人次÷平均床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位周转率",
+          "value": 1.48,
+          "source_system": "绩效系统",
+          "definition": "出院人次/平均床位数",
+          "formula": "出院人次÷平均床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "床位周转率",
+          "value": 1.42,
+          "source_system": "绩效系统",
+          "definition": "出院人次/平均床位数",
+          "formula": "出院人次÷平均床位数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "次",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "绩效系统": [
+          "床位周转率",
+          "床位周转率",
+          "床位周转率",
+          "床位周转率",
+          "床位周转率",
+          "床位周转率",
+          "床位周转率",
+          "床位周转率",
+          "床位周转率",
+          "床位周转率",
+          "床位周转率",
+          "床位周转率"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "门诊人次",
+      "indicator_count": 12,
+      "systems": [
+        "HIS系统"
+      ],
+      "indicators": [
+        {
+          "name": "门诊人次",
+          "value": 125680.0,
+          "source_system": "HIS系统",
+          "definition": "月度门诊挂号总人次",
+          "formula": "直接统计挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊人次",
+          "value": 118350.0,
+          "source_system": "HIS系统",
+          "definition": "月度门诊挂号总人次",
+          "formula": "直接统计挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊人次",
+          "value": 132450.0,
+          "source_system": "HIS系统",
+          "definition": "月度门诊挂号总人次",
+          "formula": "直接统计挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊人次",
+          "value": 128920.0,
+          "source_system": "HIS系统",
+          "definition": "月度门诊挂号总人次",
+          "formula": "直接统计挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊人次",
+          "value": 135280.0,
+          "source_system": "HIS系统",
+          "definition": "月度门诊挂号总人次",
+          "formula": "直接统计挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊人次",
+          "value": 142560.0,
+          "source_system": "HIS系统",
+          "definition": "月度门诊挂号总人次",
+          "formula": "直接统计挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊人次",
+          "value": 148230.0,
+          "source_system": "HIS系统",
+          "definition": "月度门诊挂号总人次",
+          "formula": "直接统计挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊人次",
+          "value": 152340.0,
+          "source_system": "HIS系统",
+          "definition": "月度门诊挂号总人次",
+          "formula": "直接统计挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊人次",
+          "value": 138920.0,
+          "source_system": "HIS系统",
+          "definition": "月度门诊挂号总人次",
+          "formula": "直接统计挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊人次",
+          "value": 129580.0,
+          "source_system": "HIS系统",
+          "definition": "月度门诊挂号总人次",
+          "formula": "直接统计挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊人次",
+          "value": 124350.0,
+          "source_system": "HIS系统",
+          "definition": "月度门诊挂号总人次",
+          "formula": "直接统计挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "门诊人次",
+          "value": 118920.0,
+          "source_system": "HIS系统",
+          "definition": "月度门诊挂号总人次",
+          "formula": "直接统计挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "HIS系统": [
+          "门诊人次",
+          "门诊人次",
+          "门诊人次",
+          "门诊人次",
+          "门诊人次",
+          "门诊人次",
+          "门诊人次",
+          "门诊人次",
+          "门诊人次",
+          "门诊人次",
+          "门诊人次",
+          "门诊人次"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "入院人次",
+      "indicator_count": 12,
+      "systems": [
+        "HIS系统"
+      ],
+      "indicators": [
+        {
+          "name": "入院人次",
+          "value": 4520.0,
+          "source_system": "HIS系统",
+          "definition": "月度入院患者总数",
+          "formula": "入院登记人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "入院人次",
+          "value": 4380.0,
+          "source_system": "HIS系统",
+          "definition": "月度入院患者总数",
+          "formula": "入院登记人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "入院人次",
+          "value": 4620.0,
+          "source_system": "HIS系统",
+          "definition": "月度入院患者总数",
+          "formula": "入院登记人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "入院人次",
+          "value": 4550.0,
+          "source_system": "HIS系统",
+          "definition": "月度入院患者总数",
+          "formula": "入院登记人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "入院人次",
+          "value": 4680.0,
+          "source_system": "HIS系统",
+          "definition": "月度入院患者总数",
+          "formula": "入院登记人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "入院人次",
+          "value": 4820.0,
+          "source_system": "HIS系统",
+          "definition": "月度入院患者总数",
+          "formula": "入院登记人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "入院人次",
+          "value": 4980.0,
+          "source_system": "HIS系统",
+          "definition": "月度入院患者总数",
+          "formula": "入院登记人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "入院人次",
+          "value": 5120.0,
+          "source_system": "HIS系统",
+          "definition": "月度入院患者总数",
+          "formula": "入院登记人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "入院人次",
+          "value": 4880.0,
+          "source_system": "HIS系统",
+          "definition": "月度入院患者总数",
+          "formula": "入院登记人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "入院人次",
+          "value": 4720.0,
+          "source_system": "HIS系统",
+          "definition": "月度入院患者总数",
+          "formula": "入院登记人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "入院人次",
+          "value": 4580.0,
+          "source_system": "HIS系统",
+          "definition": "月度入院患者总数",
+          "formula": "入院登记人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "入院人次",
+          "value": 4520.0,
+          "source_system": "HIS系统",
+          "definition": "月度入院患者总数",
+          "formula": "入院登记人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "HIS系统": [
+          "入院人次",
+          "入院人次",
+          "入院人次",
+          "入院人次",
+          "入院人次",
+          "入院人次",
+          "入院人次",
+          "入院人次",
+          "入院人次",
+          "入院人次",
+          "入院人次",
+          "入院人次"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "急诊人次",
+      "indicator_count": 12,
+      "systems": [
+        "HIS系统"
+      ],
+      "indicators": [
+        {
+          "name": "急诊人次",
+          "value": 15820.0,
+          "source_system": "HIS系统",
+          "definition": "月度急诊就诊人次",
+          "formula": "急诊挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "急诊人次",
+          "value": 14280.0,
+          "source_system": "HIS系统",
+          "definition": "月度急诊就诊人次",
+          "formula": "急诊挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "急诊人次",
+          "value": 16540.0,
+          "source_system": "HIS系统",
+          "definition": "月度急诊就诊人次",
+          "formula": "急诊挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "急诊人次",
+          "value": 15980.0,
+          "source_system": "HIS系统",
+          "definition": "月度急诊就诊人次",
+          "formula": "急诊挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "急诊人次",
+          "value": 17230.0,
+          "source_system": "HIS系统",
+          "definition": "月度急诊就诊人次",
+          "formula": "急诊挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "急诊人次",
+          "value": 18540.0,
+          "source_system": "HIS系统",
+          "definition": "月度急诊就诊人次",
+          "formula": "急诊挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "急诊人次",
+          "value": 19280.0,
+          "source_system": "HIS系统",
+          "definition": "月度急诊就诊人次",
+          "formula": "急诊挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "急诊人次",
+          "value": 19870.0,
+          "source_system": "HIS系统",
+          "definition": "月度急诊就诊人次",
+          "formula": "急诊挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "急诊人次",
+          "value": 17850.0,
+          "source_system": "HIS系统",
+          "definition": "月度急诊就诊人次",
+          "formula": "急诊挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "急诊人次",
+          "value": 16890.0,
+          "source_system": "HIS系统",
+          "definition": "月度急诊就诊人次",
+          "formula": "急诊挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "急诊人次",
+          "value": 15820.0,
+          "source_system": "HIS系统",
+          "definition": "月度急诊就诊人次",
+          "formula": "急诊挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "急诊人次",
+          "value": 14580.0,
+          "source_system": "HIS系统",
+          "definition": "月度急诊就诊人次",
+          "formula": "急诊挂号系统数据",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "HIS系统": [
+          "急诊人次",
+          "急诊人次",
+          "急诊人次",
+          "急诊人次",
+          "急诊人次",
+          "急诊人次",
+          "急诊人次",
+          "急诊人次",
+          "急诊人次",
+          "急诊人次",
+          "急诊人次",
+          "急诊人次"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "出院人次",
+      "indicator_count": 12,
+      "systems": [
+        "HIS系统"
+      ],
+      "indicators": [
+        {
+          "name": "出院人次",
+          "value": 4280.0,
+          "source_system": "HIS系统",
+          "definition": "月度出院患者总数",
+          "formula": "病案首页出院人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "出院人次",
+          "value": 4150.0,
+          "source_system": "HIS系统",
+          "definition": "月度出院患者总数",
+          "formula": "病案首页出院人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "出院人次",
+          "value": 4380.0,
+          "source_system": "HIS系统",
+          "definition": "月度出院患者总数",
+          "formula": "病案首页出院人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "出院人次",
+          "value": 4320.0,
+          "source_system": "HIS系统",
+          "definition": "月度出院患者总数",
+          "formula": "病案首页出院人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "出院人次",
+          "value": 4450.0,
+          "source_system": "HIS系统",
+          "definition": "月度出院患者总数",
+          "formula": "病案首页出院人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "出院人次",
+          "value": 4580.0,
+          "source_system": "HIS系统",
+          "definition": "月度出院患者总数",
+          "formula": "病案首页出院人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "出院人次",
+          "value": 4720.0,
+          "source_system": "HIS系统",
+          "definition": "月度出院患者总数",
+          "formula": "病案首页出院人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "出院人次",
+          "value": 4850.0,
+          "source_system": "HIS系统",
+          "definition": "月度出院患者总数",
+          "formula": "病案首页出院人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "出院人次",
+          "value": 4620.0,
+          "source_system": "HIS系统",
+          "definition": "月度出院患者总数",
+          "formula": "病案首页出院人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "出院人次",
+          "value": 4480.0,
+          "source_system": "HIS系统",
+          "definition": "月度出院患者总数",
+          "formula": "病案首页出院人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "出院人次",
+          "value": 4350.0,
+          "source_system": "HIS系统",
+          "definition": "月度出院患者总数",
+          "formula": "病案首页出院人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        },
+        {
+          "name": "出院人次",
+          "value": 4280.0,
+          "source_system": "HIS系统",
+          "definition": "月度出院患者总数",
+          "formula": "病案首页出院人数",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "人次",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\his_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "HIS系统": [
+          "出院人次",
+          "出院人次",
+          "出院人次",
+          "出院人次",
+          "出院人次",
+          "出院人次",
+          "出院人次",
+          "出院人次",
+          "出院人次",
+          "出院人次",
+          "出院人次",
+          "出院人次"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "药品采购成本率",
+      "indicator_count": 12,
+      "systems": [
+        "绩效系统"
+      ],
+      "indicators": [
+        {
+          "name": "药品采购成本率",
+          "value": 72.3,
+          "source_system": "绩效系统",
+          "definition": "药品采购成本/药品收入×100%",
+          "formula": "药品采购成本÷药品收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "药品采购成本率",
+          "value": 71.8,
+          "source_system": "绩效系统",
+          "definition": "药品采购成本/药品收入×100%",
+          "formula": "药品采购成本÷药品收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "药品采购成本率",
+          "value": 73.5,
+          "source_system": "绩效系统",
+          "definition": "药品采购成本/药品收入×100%",
+          "formula": "药品采购成本÷药品收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "药品采购成本率",
+          "value": 70.2,
+          "source_system": "绩效系统",
+          "definition": "药品采购成本/药品收入×100%",
+          "formula": "药品采购成本÷药品收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "药品采购成本率",
+          "value": 68.5,
+          "source_system": "绩效系统",
+          "definition": "药品采购成本/药品收入×100%",
+          "formula": "药品采购成本÷药品收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "药品采购成本率",
+          "value": 66.2,
+          "source_system": "绩效系统",
+          "definition": "药品采购成本/药品收入×100%",
+          "formula": "药品采购成本÷药品收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "药品采购成本率",
+          "value": 75.8,
+          "source_system": "绩效系统",
+          "definition": "药品采购成本/药品收入×100%",
+          "formula": "药品采购成本÷药品收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "药品采购成本率",
+          "value": 77.2,
+          "source_system": "绩效系统",
+          "definition": "药品采购成本/药品收入×100%",
+          "formula": "药品采购成本÷药品收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "药品采购成本率",
+          "value": 74.2,
+          "source_system": "绩效系统",
+          "definition": "药品采购成本/药品收入×100%",
+          "formula": "药品采购成本÷药品收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "药品采购成本率",
+          "value": 72.5,
+          "source_system": "绩效系统",
+          "definition": "药品采购成本/药品收入×100%",
+          "formula": "药品采购成本÷药品收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "药品采购成本率",
+          "value": 71.2,
+          "source_system": "绩效系统",
+          "definition": "药品采购成本/药品收入×100%",
+          "formula": "药品采购成本÷药品收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        },
+        {
+          "name": "药品采购成本率",
+          "value": 69.8,
+          "source_system": "绩效系统",
+          "definition": "药品采购成本/药品收入×100%",
+          "formula": "药品采购成本÷药品收入×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\perf_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "绩效系统": [
+          "药品采购成本率",
+          "药品采购成本率",
+          "药品采购成本率",
+          "药品采购成本率",
+          "药品采购成本率",
+          "药品采购成本率",
+          "药品采购成本率",
+          "药品采购成本率",
+          "药品采购成本率",
+          "药品采购成本率",
+          "药品采购成本率",
+          "药品采购成本率"
+        ]
+      },
+      "has_conflict": false
+    },
+    {
+      "standard_name": "院内感染发生率",
+      "indicator_count": 12,
+      "systems": [
+        "质控系统"
+      ],
+      "indicators": [
+        {
+          "name": "院内感染发生率",
+          "value": 1.2,
+          "source_system": "质控系统",
+          "definition": "院内感染人数/出院患者总数×100%",
+          "formula": "院内感染人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-01-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "院内感染发生率",
+          "value": 1.15,
+          "source_system": "质控系统",
+          "definition": "院内感染人数/出院患者总数×100%",
+          "formula": "院内感染人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-02-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "院内感染发生率",
+          "value": 1.25,
+          "source_system": "质控系统",
+          "definition": "院内感染人数/出院患者总数×100%",
+          "formula": "院内感染人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-03-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "院内感染发生率",
+          "value": 1.08,
+          "source_system": "质控系统",
+          "definition": "院内感染人数/出院患者总数×100%",
+          "formula": "院内感染人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-04-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "院内感染发生率",
+          "value": 1.02,
+          "source_system": "质控系统",
+          "definition": "院内感染人数/出院患者总数×100%",
+          "formula": "院内感染人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-05-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "院内感染发生率",
+          "value": 0.98,
+          "source_system": "质控系统",
+          "definition": "院内感染人数/出院患者总数×100%",
+          "formula": "院内感染人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-06-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "院内感染发生率",
+          "value": 1.35,
+          "source_system": "质控系统",
+          "definition": "院内感染人数/出院患者总数×100%",
+          "formula": "院内感染人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-07-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "院内感染发生率",
+          "value": 1.42,
+          "source_system": "质控系统",
+          "definition": "院内感染人数/出院患者总数×100%",
+          "formula": "院内感染人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-08-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "院内感染发生率",
+          "value": 1.28,
+          "source_system": "质控系统",
+          "definition": "院内感染人数/出院患者总数×100%",
+          "formula": "院内感染人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-09-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "院内感染发生率",
+          "value": 1.18,
+          "source_system": "质控系统",
+          "definition": "院内感染人数/出院患者总数×100%",
+          "formula": "院内感染人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-10-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "院内感染发生率",
+          "value": 1.12,
+          "source_system": "质控系统",
+          "definition": "院内感染人数/出院患者总数×100%",
+          "formula": "院内感染人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-11-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        },
+        {
+          "name": "院内感染发生率",
+          "value": 1.05,
+          "source_system": "质控系统",
+          "definition": "院内感染人数/出院患者总数×100%",
+          "formula": "院内感染人数÷出院患者总数×100",
+          "data_type": "number",
+          "refresh_frequency": "daily",
+          "unit": "%",
+          "timestamp": "2025-12-01T00:00:00",
+          "metadata": {
+            "source_file": "data\\qc_indicators.csv"
+          }
+        }
+      ],
+      "matched_names": {
+        "质控系统": [
+          "院内感染发生率",
+          "院内感染发生率",
+          "院内感染发生率",
+          "院内感染发生率",
+          "院内感染发生率",
+          "院内感染发生率",
+          "院内感染发生率",
+          "院内感染发生率",
+          "院内感染发生率",
+          "院内感染发生率",
+          "院内感染发生率",
+          "院内感染发生率"
+        ]
+      },
+      "has_conflict": false
+    }
+  ]
+}
